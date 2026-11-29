@@ -87,6 +87,7 @@ private.IGNORED_ISLAND_REWARDS = {
     [163613] = true,
 }
 
+-- NOTE: OUT OF DATE; keeping up with this over time was a pain. It is pretty useful so maybe automate it someday.
 -- Mapping of items that, when right-clicked, fire a spell (which can fail, so we have to check success).
 -- They reward loot via loot toast popups upon completion of that spell.
 -- SHOW_LOOT_TOAST can be used to track loot.
@@ -115,6 +116,7 @@ private.LOOT_TOAST_CONTAINER_SPELL_ID_TO_ITEM_ID_MAP = {
     [238040] = 146317,
 }
 
+-- NOTE: OUT OF DATE; keeping up with this over time was a pain. It is pretty useful so maybe automate it someday.
 -- Mapping of items that, when right-clicked, fire a spell (which can fail, so we have to check success).
 -- They reward loot upon completion of that spell.
 -- CHAT_MSG_LOOT -must- be used to track loot, which is definitely not ideal.
@@ -592,6 +594,8 @@ private.DELAYED_CONTAINER_SPELL_ID_TO_ITEM_ID_MAP = {
     [289150] = 166533,
     [289151] = 166534,
 }
+-- This was just an incredibly pedantic addition to link class items and class armor creation spells together automatically.
+-- It was never updated again and isn't very useful.
 private.DELAYED_CONTAINER_SPELL_ID_TO_ITEM_ID_BY_CLASS_ID_MAP = {
     [178209] = { [1] = 119318, [2] = 119305, [3] = 119318, [4] = 119315, [5] = 119305, [6] = 119315, [7] = 119318, [8] = 119315, [9] = 119305, [10] = 119318, [11] = 119315, },
     [178210] = { [1] = 119320, [2] = 119307, [3] = 119320, [4] = 119313, [5] = 119307, [6] = 119313, [7] = 119320, [8] = 119313, [9] = 119307, [10] = 119320, [11] = 119313, },
@@ -621,6 +625,7 @@ private.DELAYED_CONTAINER_SPELL_ID_TO_ITEM_ID_BY_CLASS_ID_MAP = {
     [188427] = { [1] = 127970, [2] = 127969, [3] = 127970, [4] = 127968, [5] = 127969, [6] = 127968, [7] = 127970, [8] = 127968, [9] = 127969, [10] = 127970, [11] = 127968, },
 }
 
+-- NOTE: OUT OF DATE; keeping up with this over time was a pain. It is pretty useful so maybe automate it someday.
 -- List of items that, when right-clicked, reward loot (includes items from DELAYED_CONTAINER_SPELL_ID_TO_ITEM_ID_MAP).
 -- This means they -must- be tracked via CHAT_MSG_LOOT.
 -- It also means there is a high margin for bad data since multiple bags can be clicked within a small time frame.
@@ -969,6 +974,7 @@ for key, value in next, private.DELAYED_CONTAINER_SPELL_ID_TO_ITEM_ID_MAP do
     private.CONTAINER_ITEM_ID_LIST[value] = false
 end
 
+-- NOTE: OUT OF DATE; keeping up with this over time was a pain, and it's not that useful anyway.
 -- Mapping of Spell IDs for bonus roll confirmation prompts to raid bosses
 -- In some cases this records only bonus loot, and in other cases this is needed for all loot.
 private.RAID_BOSS_BONUS_SPELL_ID_TO_NPC_ID_MAP = {
@@ -1145,6 +1151,8 @@ private.GENDER_NAMES = {
     "FEMALE",
 }
 
+-- We should just use IDs here someday, probably.
+-- This is also intertwined with the Reputation system, which does not always have these names for the reaction types.
 private.REACTION_NAMES = {
     "HATED",
     "HOSTILE",
@@ -1166,7 +1174,7 @@ private.STANDING_DISCOUNTS = {
     REVERED = 0.15,
     EXALTED = 0.2,
 }
-    
+
 -- We should just use IDs here someday; WoWDB site knows all about different power types
 private.POWER_TYPE_NAMES = {
     ["0"] = "MANA",
@@ -1209,20 +1217,21 @@ for name, bit in _G.pairs(private.ACTION_TYPE_FLAGS) do
     private.ACTION_TYPE_NAMES[bit] = name
 end
 
+-- This is inefficient; in a non-lazy future, iterate over the table to check nils without pulling two tables down to retrieve one value
 private.SPELL_LABELS_BY_NAME = {
-    [GetSpellInfo(13262)] = "DISENCHANT",
-    [GetSpellInfo(4036)] = "ENGINEERING",
-    [GetSpellInfo(30427)] = "EXTRACT_GAS",
-    [GetSpellInfo(131476)] = "FISHING",
-    [GetSpellInfo(2366)] = "HERB_GATHERING",
-    [GetSpellInfo(51005)] = "MILLING",
-    [GetSpellInfo(605)] = "MIND_CONTROL",
-    [GetSpellInfo(2575)] = "MINING",
-    [GetSpellInfo(3365)] = "OPENING",
-    [GetSpellInfo(921)] = "PICK_POCKET",
-    [GetSpellInfo(31252)] = "PROSPECTING",
-    [GetSpellInfo(73979)] = "SEARCHING_FOR_ARTIFACTS",
-    [GetSpellInfo(8613)] = "SKINNING",
+    [GetSpellInfo(13262) and GetSpellInfo(13262).name] = "DISENCHANT",
+    [GetSpellInfo(4036) and GetSpellInfo(4036).name] = "ENGINEERING",
+    [GetSpellInfo(30427) and GetSpellInfo(30427).name] = "EXTRACT_GAS",
+    [GetSpellInfo(131476) and GetSpellInfo(131476).name] = "FISHING",
+    [GetSpellInfo(2366) and GetSpellInfo(2366).name] = "HERB_GATHERING",
+    [GetSpellInfo(51005) and GetSpellInfo(51005).name] = "MILLING",
+    [GetSpellInfo(605) and GetSpellInfo(605).name] = "MIND_CONTROL",
+    [GetSpellInfo(2575) and GetSpellInfo(2575).name] = "MINING",
+    [GetSpellInfo(3365) and GetSpellInfo(3365).name] = "OPENING",
+    [GetSpellInfo(921) and GetSpellInfo(921).name] = "PICK_POCKET",
+    [GetSpellInfo(31252) and GetSpellInfo(31252).name] = "PROSPECTING",
+    [GetSpellInfo(73979) and GetSpellInfo(73979).name] = "SEARCHING_FOR_ARTIFACTS",
+    [GetSpellInfo(8613) and GetSpellInfo(8613).name] = "SKINNING",
 }
 
 private.NON_LOOT_SPELL_LABELS = {
@@ -1330,175 +1339,179 @@ private.FACTION_DATA = {
     TORTOLLAN_SEEKERS = { 2163, true, GetFactionDataByID(2163) },
 }
 
+-- These were useful to determine rep on kill amount from mobs. Reputation is not frequently given on mob kills these days.
+-- Additionally, with unit death events being protected in instances, the usefulness now is even lower.
+-- Still, it could be updated in the future if we care about some kind of important mob rep source.
+-- Also, yes, using two tables to pull down one value is still lazy and I still cba to fix it.
 private.REP_BUFFS = {
     -- Tabard Buffs (they screw up everything, so blacklist)
-    [GetSpellInfo(93830)] = { -- BILGEWATER CARTEL TABARD
+    [GetSpellInfo(93830) and GetSpellInfo(93830).name] = { -- BILGEWATER CARTEL TABARD
         faction = private.FACTION_DATA.BILGEWATER_CARTEL[1],
         ignore = true,
     },
-    [GetSpellInfo(93827)] = { -- DARKSPEAR TABARD
+    [GetSpellInfo(93827) and GetSpellInfo(93827).name] = { -- DARKSPEAR TABARD
         faction = private.FACTION_DATA.DARKSPEAR[1],
         ignore = true,
     },
-    [GetSpellInfo(93806)] = { -- DARNASSUS TABARD
+    [GetSpellInfo(93806) and GetSpellInfo(93806).name] = { -- DARNASSUS TABARD
         faction = private.FACTION_DATA.DARNASSUS[1],
         ignore = true,
     },
-    [GetSpellInfo(93811)] = { -- EXODAR TABARD
+    [GetSpellInfo(93811) and GetSpellInfo(93811).name] = { -- EXODAR TABARD
         faction = private.FACTION_DATA.EXODAR[1],
         ignore = true,
     },
-    [GetSpellInfo(93816)] = { -- GILNEAS TABARD
+    [GetSpellInfo(93816) and GetSpellInfo(93816).name] = { -- GILNEAS TABARD
         faction = private.FACTION_DATA.GILNEAS[1],
         ignore = true,
     },
-    [GetSpellInfo(93821)] = { -- GNOMEREGAN TABARD
+    [GetSpellInfo(93821) and GetSpellInfo(93821).name] = { -- GNOMEREGAN TABARD
         faction = private.FACTION_DATA.GNOMEREGAN[1],
         ignore = true,
     },
-    [GetSpellInfo(126436)] = { -- HUOJIN TABARD
+    [GetSpellInfo(126436) and GetSpellInfo(126436).name] = { -- HUOJIN TABARD
         faction = private.FACTION_DATA.HUOJIN[1],
         ignore = true,
     },
-    [GetSpellInfo(97340)] = { -- ILLUSTRIOUS GUILD TABARD
+    [GetSpellInfo(97340) and GetSpellInfo(97340).name] = { -- ILLUSTRIOUS GUILD TABARD
         faction = private.FACTION_DATA.GUILD[1],
         modifier = 1,
     },
-    [GetSpellInfo(93805)] = { -- IRONFORGE TABARD
+    [GetSpellInfo(93805) and GetSpellInfo(93805).name] = { -- IRONFORGE TABARD
         faction = private.FACTION_DATA.IRONFORGE[1],
         ignore = true,
     },
-    [GetSpellInfo(93825)] = { -- ORGRIMMAR TABARD
+    [GetSpellInfo(93825) and GetSpellInfo(93825).name] = { -- ORGRIMMAR TABARD
         faction = private.FACTION_DATA.ORGRIMMAR[1],
         ignore = true,
     },
-    [GetSpellInfo(97341)] = { -- RENOWNED GUILD TABARD
+    [GetSpellInfo(97341) and GetSpellInfo(97341).name] = { -- RENOWNED GUILD TABARD
         faction = private.FACTION_DATA.GUILD[1],
         modifier = 0.5,
     },
-    [GetSpellInfo(93828)] = { -- SILVERMOON CITY TABARD
+    [GetSpellInfo(93828) and GetSpellInfo(93828).name] = { -- SILVERMOON CITY TABARD
         faction = private.FACTION_DATA.SILVERMOON[1],
         ignore = true,
     },
-    [GetSpellInfo(93795)] = { -- STORMWIND TABARD
+    [GetSpellInfo(93795) and GetSpellInfo(93795).name] = { -- STORMWIND TABARD
         faction = private.FACTION_DATA.STORMWIND[1],
         ignore = true,
     },
-    [GetSpellInfo(93337)] = { -- TABARD OF RAMKAHEN
+    [GetSpellInfo(93337) and GetSpellInfo(93337).name] = { -- TABARD OF RAMKAHEN
         faction = private.FACTION_DATA.RAMKAHEN[1],
         ignore = true,
     },
-    [GetSpellInfo(57819)] = { -- TABARD OF THE ARGENT CRUSADE
+    [GetSpellInfo(57819) and GetSpellInfo(57819).name] = { -- TABARD OF THE ARGENT CRUSADE
         faction = private.FACTION_DATA.ARGENT_CRUSADE[1],
         ignore = true,
     },
-    [GetSpellInfo(94158)] = { -- TABARD OF THE DRAGONMAW CLAN
+    [GetSpellInfo(94158) and GetSpellInfo(94158).name] = { -- TABARD OF THE DRAGONMAW CLAN
         faction = private.FACTION_DATA.DRAGONMAW_CLAN[1],
         ignore = true,
     },
-    [GetSpellInfo(93339)] = { -- TABARD OF THE EARTHEN RING
+    [GetSpellInfo(93339) and GetSpellInfo(93339).name] = { -- TABARD OF THE EARTHEN RING
         faction = private.FACTION_DATA.EARTHEN_RING[1],
         ignore = true,
     },
-    [GetSpellInfo(57820)] = { -- TABARD OF THE EBON BLADE
+    [GetSpellInfo(57820) and GetSpellInfo(57820).name] = { -- TABARD OF THE EBON BLADE
         faction = private.FACTION_DATA.EBON_BLADE[1],
         ignore = true,
     },
-    [GetSpellInfo(93341)] = { -- TABARD OF THE GUARDIANS OF HYJAL
+    [GetSpellInfo(93341) and GetSpellInfo(93341).name] = { -- TABARD OF THE GUARDIANS OF HYJAL
         faction = private.FACTION_DATA.GUARDIANS_OF_HYJAL[1],
         ignore = true,
     },
-    [GetSpellInfo(57821)] = { -- TABARD OF THE KIRIN TOR
+    [GetSpellInfo(57821) and GetSpellInfo(57821).name] = { -- TABARD OF THE KIRIN TOR
         faction = private.FACTION_DATA.KIRIN_TOR[1],
         ignore = true,
     },
-    [GetSpellInfo(93368)] = { -- TABARD OF THE WILDHAMMER CLAN
+    [GetSpellInfo(93368) and GetSpellInfo(93368).name] = { -- TABARD OF THE WILDHAMMER CLAN
         faction = private.FACTION_DATA.WILDHAMMER_CLAN[1],
         ignore = true,
     },
-    [GetSpellInfo(57822)] = { -- TABARD OF THE WYRMREST ACCORD
+    [GetSpellInfo(57822) and GetSpellInfo(57822).name] = { -- TABARD OF THE WYRMREST ACCORD
         faction = private.FACTION_DATA.WYRMREST_ACCORD[1],
         ignore = true,
     },
-    [GetSpellInfo(93347)] = { -- TABARD OF THERAZANE
+    [GetSpellInfo(93347) and GetSpellInfo(93347).name] = { -- TABARD OF THERAZANE
         faction = private.FACTION_DATA.THERAZANE[1],
         ignore = true,
     },
-    [GetSpellInfo(94463)] = { -- THUNDERBLUFF TABARD
+    [GetSpellInfo(94463) and GetSpellInfo(94463).name] = { -- THUNDERBLUFF TABARD
         faction = private.FACTION_DATA.THUNDER_BLUFF[1],
         ignore = true,
     },
-    [GetSpellInfo(126434)] = { -- TUSHUI TABARD
+    [GetSpellInfo(126434) and GetSpellInfo(126434).name] = { -- TUSHUI TABARD
         faction = private.FACTION_DATA.TUSHUI[1],
         ignore = true,
     },
-    [GetSpellInfo(94462)] = { -- UNDERCITY TABARD
+    [GetSpellInfo(94462) and GetSpellInfo(94462).name] = { -- UNDERCITY TABARD
         faction = private.FACTION_DATA.UNDERCITY[1],
         ignore = true,
     },
 
     -- Banner Buffs (can't tell the different levels of them apart via ingame API, so blacklist)
-    [GetSpellInfo(90216)] = { -- ALLIANCE GUILD STANDARD
+    [GetSpellInfo(90216) and GetSpellInfo(90216).name] = { -- ALLIANCE GUILD STANDARD
         ignore = true,
     },
-    [GetSpellInfo(90708)] = { -- HORDE GUILD STANDARD
+    [GetSpellInfo(90708) and GetSpellInfo(90708).name] = { -- HORDE GUILD STANDARD
         ignore = true,
     },
 
     -- Holiday Buffs
-    [GetSpellInfo(136583)] = { -- DARKMOON TOP HAT
+    [GetSpellInfo(136583) and GetSpellInfo(136583).name] = { -- DARKMOON TOP HAT
         modifier = 0.1,
     },
-    [GetSpellInfo(24705)] = { -- GRIM VISAGE
+    [GetSpellInfo(24705) and GetSpellInfo(24705).name] = { -- GRIM VISAGE
         modifier = 0.1,
     },
-    [GetSpellInfo(61849)] = { -- SPIRIT OF SHARING
+    [GetSpellInfo(61849) and GetSpellInfo(61849).name] = { -- SPIRIT OF SHARING
         modifier = 0.1,
     },
-    [GetSpellInfo(95987)] = { -- UNBURDENED
+    [GetSpellInfo(95987) and GetSpellInfo(95987).name] = { -- UNBURDENED
         modifier = 0.1,
     },
-    [GetSpellInfo(46668)] = { -- WHEE!
+    [GetSpellInfo(46668) and GetSpellInfo(46668).name] = { -- WHEE!
         modifier = 0.1,
     },
-    [GetSpellInfo(100951)] = { -- WOW 8TH ANNIVERSARY
+    [GetSpellInfo(100951) and GetSpellInfo(100951).name] = { -- WOW 8TH ANNIVERSARY
         modifier = 0.08,
     },
-    [GetSpellInfo(132700)] = { -- WOW 9TH ANNIVERSARY
+    [GetSpellInfo(132700) and GetSpellInfo(132700).name] = { -- WOW 9TH ANNIVERSARY
         modifier = 0.09,
     },
-    [GetSpellInfo(150986)] = { -- WOW 10TH ANNIVERSARY
+    [GetSpellInfo(150986) and GetSpellInfo(150986).name] = { -- WOW 10TH ANNIVERSARY
         modifier = 0.1,
     },
-    [GetSpellInfo(188454)] = { -- WOW 11TH ANNIVERSARY
+    [GetSpellInfo(188454) and GetSpellInfo(188454).name] = { -- WOW 11TH ANNIVERSARY
         modifier = 0.11,
     },
-    [GetSpellInfo(219159)] = { -- WOW 12TH ANNIVERSARY
+    [GetSpellInfo(219159) and GetSpellInfo(219159).name] = { -- WOW 12TH ANNIVERSARY
         modifier = 0.12,
     },
 
     -- Situational Buffs
-    [GetSpellInfo(39953)] = { -- ADALS SONG OF BATTLE
+    [GetSpellInfo(39953) and GetSpellInfo(39953).name] = { -- ADALS SONG OF BATTLE
         faction = private.FACTION_DATA.SHATAR[1],
         modifier = 0.1,
     },
-    [GetSpellInfo(30754)] = { -- CENARION FAVOR
+    [GetSpellInfo(30754) and GetSpellInfo(30754).name] = { -- CENARION FAVOR
         faction = private.FACTION_DATA.CENARION_CIRCLE[1],
         modifier = 0.25,
     },
-    [GetSpellInfo(32098)] = { -- HONOR HOLD FAVOR
+    [GetSpellInfo(32098) and GetSpellInfo(32098).name] = { -- HONOR HOLD FAVOR
         faction = private.FACTION_DATA.HONOR_HOLD[1],
         modifier = 0.25,
     },
-    [GetSpellInfo(39913)] = { -- NAZGRELS FERVOR
+    [GetSpellInfo(39913) and GetSpellInfo(39913).name] = { -- NAZGRELS FERVOR
         faction = private.FACTION_DATA.THRALLMAR[1],
         modifier = 0.1,
     },
-    [GetSpellInfo(32096)] = { -- THRALLMARS FAVOR
+    [GetSpellInfo(32096) and GetSpellInfo(32096).name] = { -- THRALLMARS FAVOR
         faction = private.FACTION_DATA.THRALLMAR[1],
         modifier = 0.25,
     },
-    [GetSpellInfo(39911)] = { -- TROLLBANES COMMAND
+    [GetSpellInfo(39911) and GetSpellInfo(39911).name] = { -- TROLLBANES COMMAND
         faction = private.FACTION_DATA.HONOR_HOLD[1],
         modifier = 0.1,
     },
